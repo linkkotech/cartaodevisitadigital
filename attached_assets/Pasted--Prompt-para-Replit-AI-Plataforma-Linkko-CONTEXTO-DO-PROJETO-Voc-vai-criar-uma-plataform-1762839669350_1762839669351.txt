@@ -1,0 +1,1477 @@
+# Prompt para Replit AI - Plataforma Linkko
+
+## 📋 CONTEXTO DO PROJETO
+
+Você vai criar uma plataforma SaaS B2B chamada **Linkko** para gestão de cartões de visita digitais inteligentes. O projeto deve seguir arquitetura **API-first**, ser **multi-tenant** (com workspaces para empresas/filiais) e suportar **3 idiomas** (Português, Inglês, Espanhol).
+
+**Público-alvo:** Executivos, diretores e empresas que precisam de cartões digitais profissionais com IA para captura e qualificação de leads.
+
+---
+
+## 🏗️ STACK TECNOLÓGICA (VERSÕES ESTÁVEIS)
+
+### **Frontend & Framework:**
+```json
+{
+  "next": "14.2.18",
+  "react": "18.3.1",
+  "react-dom": "18.3.1",
+  "typescript": "5.6.3"
+}
+```
+
+### **Backend & Database:**
+```json
+{
+  "@supabase/supabase-js": "2.45.4",
+  "@supabase/auth-ui-react": "0.4.7",
+  "@supabase/auth-ui-shared": "0.1.8",
+  "@prisma/client": "5.22.0",
+  "prisma": "5.22.0"
+}
+```
+
+### **UI & Styling:**
+```json
+{
+  "tailwindcss": "3.4.14",
+  "autoprefixer": "10.4.20",
+  "postcss": "8.4.47",
+  "@headlessui/react": "2.1.10",
+  "@heroicons/react": "2.1.5",
+  "framer-motion": "11.11.17",
+  "lucide-react": "0.454.0"
+}
+```
+
+### **Forms & Validation:**
+```json
+{
+  "react-hook-form": "7.53.2",
+  "zod": "3.23.8",
+  "@hookform/resolvers": "3.9.1"
+}
+```
+
+### **State Management & Data Fetching:**
+```json
+{
+  "@tanstack/react-query": "5.59.20",
+  "zustand": "5.0.1"
+}
+```
+
+### **Internationalization:**
+```json
+{
+  "next-intl": "3.23.5"
+}
+```
+
+### **Charts & Analytics:**
+```json
+{
+  "recharts": "2.13.3"
+}
+```
+
+### **Date & Time:**
+```json
+{
+  "date-fns": "4.1.0"
+}
+```
+
+### **Utilities:**
+```json
+{
+  "clsx": "2.1.1",
+  "tailwind-merge": "2.5.4"
+}
+```
+
+---
+
+## 📁 ESTRUTURA DE PASTAS (ENTERPRISE)
+
+```
+linkko-dashboard/
+├── public/
+│   ├── locales/           # Traduções PT/EN/ES
+│   │   ├── pt.json
+│   │   ├── en.json
+│   │   └── es.json
+│   └── assets/
+├── prisma/
+│   ├── schema.prisma      # Prisma schema definition
+│   ├── migrations/        # Database migrations
+│   └── seed.ts            # Seed data
+├── src/
+│   ├── app/               # Next.js App Router
+│   │   ├── [locale]/      # Rotas multi-idioma
+│   │   │   ├── (auth)/
+│   │   │   │   ├── login/
+│   │   │   │   ├── register/
+│   │   │   │   └── forgot-password/
+│   │   │   ├── (dashboard)/
+│   │   │   │   ├── layout.tsx
+│   │   │   │   ├── page.tsx              # Home/Insights
+│   │   │   │   ├── linkko/               # Meu Linkko
+│   │   │   │   │   ├── cards/
+│   │   │   │   │   ├── devices/
+│   │   │   │   │   ├── network/          # Leads/Contacts
+│   │   │   │   │   └── addons/
+│   │   │   │   ├── marketing/            # Marketing
+│   │   │   │   │   ├── integrations/
+│   │   │   │   │   ├── automations/
+│   │   │   │   │   └── qr-codes/
+│   │   │   │   ├── business/             # Meu Negócio
+│   │   │   │   │   ├── assistant/
+│   │   │   │   │   ├── company/
+│   │   │   │   │   ├── workspaces/
+│   │   │   │   │   └── users/
+│   │   │   │   ├── analytics/            # Analytics
+│   │   │   │   └── settings/             # Configurações
+│   │   │   └── api/                      # API Routes
+│   │   │       ├── profiles/
+│   │   │       ├── leads/
+│   │   │       ├── analytics/
+│   │   │       └── ai/
+│   │   └── layout.tsx
+│   ├── components/
+│   │   ├── ui/                # Componentes base
+│   │   │   ├── button.tsx
+│   │   │   ├── input.tsx
+│   │   │   ├── card.tsx
+│   │   │   ├── dialog.tsx
+│   │   │   ├── dropdown.tsx
+│   │   │   └── ...
+│   │   ├── layout/            # Layout components
+│   │   │   ├── Sidebar.tsx
+│   │   │   ├── Header.tsx
+│   │   │   ├── Navigation.tsx
+│   │   │   └── MobileNav.tsx
+│   │   ├── dashboard/         # Dashboard específicos
+│   │   │   ├── StatsCard.tsx
+│   │   │   ├── ActivityFeed.tsx
+│   │   │   ├── PerformanceChart.tsx
+│   │   │   └── QuickActions.tsx
+│   │   ├── editor/            # Editor de perfil
+│   │   │   ├── ProfileEditor.tsx
+│   │   │   ├── TemplateSelector.tsx
+│   │   │   ├── LivePreview.tsx
+│   │   │   └── ComponentPanel.tsx
+│   │   └── forms/             # Formulários
+│   ├── lib/
+│   │   ├── prisma/
+│   │   │   ├── client.ts      # Prisma Client singleton
+│   │   │   ├── queries/       # Prisma queries organizadas
+│   │   │   │   ├── profiles.ts
+│   │   │   │   ├── companies.ts
+│   │   │   │   ├── workspaces.ts
+│   │   │   │   └── analytics.ts
+│   │   │   └── types.ts       # Generated Prisma types
+│   │   ├── supabase/
+│   │   │   ├── client.ts      # Cliente Supabase (Auth)
+│   │   │   ├── server.ts      # Server-side Supabase
+│   │   │   └── middleware.ts  # Auth middleware
+│   │   ├── api/               # API helpers
+│   │   │   ├── client.ts
+│   │   │   └── endpoints.ts
+│   │   └── utils/
+│   │       ├── cn.ts          # Tailwind merge
+│   │       ├── format.ts      # Data formatting
+│   │       └── validators.ts  # Zod schemas
+│   ├── hooks/
+│   │   ├── useAuth.ts
+│   │   ├── useProfile.ts
+│   │   ├── useWorkspace.ts
+│   │   ├── useAnalytics.ts
+│   │   └── useI18n.ts
+│   ├── types/
+│   │   ├── database.ts        # Supabase types
+│   │   ├── api.ts
+│   │   └── global.d.ts
+│   ├── store/                 # Zustand stores
+│   │   ├── auth.ts
+│   │   ├── workspace.ts
+│   │   └── ui.ts
+│   └── config/
+│       ├── site.ts
+│       ├── navigation.ts
+│       └── features.ts
+├── supabase/
+│   ├── migrations/            # Database migrations
+│   ├── functions/             # Edge Functions
+│   │   ├── ai-chat/
+│   │   ├── lead-enrichment/
+│   │   └── analytics-aggregation/
+│   └── seed.sql               # Seed data
+├── .env.local.example
+├── .env.local
+├── next.config.js
+├── tailwind.config.ts
+├── tsconfig.json
+└── package.json
+```
+
+---
+
+## 🗄️ PRISMA SCHEMA (ORM)
+
+### **prisma/schema.prisma:**
+
+```prisma
+// Prisma Schema para Linkko Platform
+// Database: PostgreSQL (Supabase)
+
+generator client {
+  provider = "prisma-client-js"
+  previewFeatures = ["jsonProtocol"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// Companies (Multi-tenant root)
+model Company {
+  id              String      @id @default(uuid())
+  name            String
+  customDomain    String?     @unique @map("custom_domain")
+  brandSettings   Json        @default("{}") @map("brand_settings")
+  logoUrl         String?     @map("logo_url")
+  isActive        Boolean     @default(true) @map("is_active")
+  createdAt       DateTime    @default(now()) @map("created_at")
+  updatedAt       DateTime    @updatedAt @map("updated_at")
+  
+  // Relations
+  workspaces      Workspace[]
+  profiles        Profile[]
+  digitalCards    DigitalCard[]
+  leads           Lead[]
+  integrations    Integration[]
+  templates       CardTemplate[]
+  
+  @@map("companies")
+}
+
+// Workspaces (Filiais/Sucursais)
+model Workspace {
+  id          String      @id @default(uuid())
+  companyId   String      @map("company_id")
+  name        String
+  location    String?
+  type        WorkspaceType
+  settings    Json        @default("{}")
+  isActive    Boolean     @default(true) @map("is_active")
+  createdAt   DateTime    @default(now()) @map("created_at")
+  updatedAt   DateTime    @updatedAt @map("updated_at")
+  
+  // Relations
+  company         Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  profiles        Profile[]
+  digitalCards    DigitalCard[]
+  
+  @@index([companyId])
+  @@map("workspaces")
+}
+
+enum WorkspaceType {
+  headquarters
+  branch
+  subsidiary
+  
+  @@map("workspace_type")
+}
+
+// Users/Profiles (extends Supabase auth.users)
+model Profile {
+  id            String      @id // References auth.users(id)
+  workspaceId   String?     @map("workspace_id")
+  companyId     String      @map("company_id")
+  email         String      @unique
+  fullName      String?     @map("full_name")
+  avatarUrl     String?     @map("avatar_url")
+  role          UserRole    @default(user)
+  language      Language    @default(pt)
+  preferences   Json        @default("{}")
+  createdAt     DateTime    @default(now()) @map("created_at")
+  updatedAt     DateTime    @updatedAt @map("updated_at")
+  
+  // Relations
+  company         Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  workspace       Workspace?    @relation(fields: [workspaceId], references: [id], onDelete: SetNull)
+  digitalCards    DigitalCard[]
+  
+  @@index([companyId])
+  @@index([workspaceId])
+  @@map("profiles")
+}
+
+enum UserRole {
+  owner
+  admin
+  manager
+  user
+  
+  @@map("user_role")
+}
+
+enum Language {
+  pt
+  en
+  es
+  
+  @@map("language")
+}
+
+// Digital Cards
+model DigitalCard {
+  id              String      @id @default(uuid())
+  userId          String      @map("user_id")
+  workspaceId     String?     @map("workspace_id")
+  companyId       String      @map("company_id")
+  templateId      String      @map("template_id")
+  profileData     Json        @map("profile_data")
+  designConfig    Json        @map("design_config")
+  customUrl       String?     @unique @map("custom_url")
+  nfcId           String?     @unique @map("nfc_id")
+  isActive        Boolean     @default(true) @map("is_active")
+  language        Language    @default(pt)
+  viewCount       Int         @default(0) @map("view_count")
+  createdAt       DateTime    @default(now()) @map("created_at")
+  updatedAt       DateTime    @updatedAt @map("updated_at")
+  
+  // Relations
+  user            Profile         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace       Workspace?      @relation(fields: [workspaceId], references: [id], onDelete: SetNull)
+  company         Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  analytics       CardAnalytic[]
+  leads           Lead[]
+  conversations   AIConversation[]
+  
+  @@index([userId])
+  @@index([companyId])
+  @@index([customUrl])
+  @@map("digital_cards")
+}
+
+// Analytics Events
+model CardAnalytic {
+  id            String      @id @default(uuid())
+  cardId        String      @map("card_id")
+  eventType     String      @map("event_type")
+  visitorData   Json        @default("{}") @map("visitor_data")
+  ipAddress     String?     @map("ip_address")
+  userAgent     String?     @map("user_agent")
+  referrer      String?
+  location      Json?
+  timestamp     DateTime    @default(now())
+  
+  // Relations
+  card          DigitalCard @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  
+  @@index([cardId])
+  @@index([timestamp])
+  @@map("card_analytics")
+}
+
+// Leads Captured
+model Lead {
+  id                String          @id @default(uuid())
+  cardId            String          @map("card_id")
+  companyId         String          @map("company_id")
+  name              String?
+  email             String?
+  phone             String?
+  message           String?
+  formData          Json            @default("{}") @map("form_data")
+  aiQualification   Json            @default("{}") @map("ai_qualification")
+  score             Int?            @db.SmallInt
+  status            LeadStatus      @default(new)
+  capturedAt        DateTime        @default(now()) @map("captured_at")
+  updatedAt         DateTime        @updatedAt @map("updated_at")
+  
+  // Relations
+  card              DigitalCard         @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  company           Company             @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  conversations     AIConversation[]
+  
+  @@index([cardId])
+  @@index([companyId])
+  @@index([status])
+  @@map("leads")
+}
+
+enum LeadStatus {
+  new
+  contacted
+  qualified
+  converted
+  lost
+  
+  @@map("lead_status")
+}
+
+// AI Conversations
+model AIConversation {
+  id                    String      @id @default(uuid())
+  leadId                String      @map("lead_id")
+  cardId                String      @map("card_id")
+  conversationHistory   Json        @map("conversation_history")
+  sentimentScore        Decimal?    @db.Decimal(3, 2) @map("sentiment_score")
+  createdAt             DateTime    @default(now()) @map("created_at")
+  updatedAt             DateTime    @updatedAt @map("updated_at")
+  
+  // Relations
+  lead                  Lead        @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  card                  DigitalCard @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  
+  @@index([leadId])
+  @@index([cardId])
+  @@map("ai_conversations")
+}
+
+// Integrations
+model Integration {
+  id            String      @id @default(uuid())
+  companyId     String      @map("company_id")
+  type          String
+  config        Json        @default("{}")
+  credentials   Json        @default("{}")
+  isActive      Boolean     @default(true) @map("is_active")
+  lastSync      DateTime?   @map("last_sync")
+  createdAt     DateTime    @default(now()) @map("created_at")
+  updatedAt     DateTime    @updatedAt @map("updated_at")
+  
+  // Relations
+  company       Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  
+  @@index([companyId])
+  @@map("integrations")
+}
+
+// Card Templates
+model CardTemplate {
+  id            String      @id @default(uuid())
+  name          String
+  description   String?
+  category      String?
+  structure     Json
+  previewUrl    String?     @map("preview_url")
+  isPublic      Boolean     @default(true) @map("is_public")
+  companyId     String?     @map("company_id")
+  createdAt     DateTime    @default(now()) @map("created_at")
+  
+  // Relations
+  company       Company?    @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  
+  @@index([companyId])
+  @@map("card_templates")
+}
+```
+
+### **Prisma Client Setup:**
+
+```typescript
+// src/lib/prisma/client.ts
+import { PrismaClient } from '@prisma/client'
+
+const globalForPrisma = globalThis as unknown as {
+  prisma: PrismaClient | undefined
+}
+
+export const prisma =
+  globalForPrisma.prisma ??
+  new PrismaClient({
+    log: process.env.NODE_ENV === 'development' ? ['query', 'error', 'warn'] : ['error'],
+  })
+
+if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma
+
+export default prisma
+```
+
+### **Example Prisma Queries:**
+
+```typescript
+// src/lib/prisma/queries/profiles.ts
+import prisma from '../client'
+
+export async function getProfileWithCards(userId: string) {
+  return await prisma.profile.findUnique({
+    where: { id: userId },
+    include: {
+      digitalCards: {
+        where: { isActive: true },
+        orderBy: { createdAt: 'desc' }
+      },
+      company: true,
+      workspace: true
+    }
+  })
+}
+
+export async function getCompanyProfiles(companyId: string) {
+  return await prisma.profile.findMany({
+    where: { companyId },
+    include: {
+      workspace: true,
+      digitalCards: {
+        where: { isActive: true }
+      }
+    }
+  })
+}
+```
+
+---
+
+## 🗄️ SUPABASE SETUP (Complementar ao Prisma)
+
+## 🗄️ SUPABASE SETUP (Complementar ao Prisma)
+
+### **Supabase RLS Policies (Security Layer):**
+
+O Prisma gerencia o schema e queries, mas o Supabase RLS (Row Level Security) adiciona segurança ao nível do banco de dados.
+
+```sql
+-- Enable RLS em todas as tabelas
+ALTER TABLE companies ENABLE ROW LEVEL SECURITY;
+ALTER TABLE workspaces ENABLE ROW LEVEL SECURITY;
+ALTER TABLE profiles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE digital_cards ENABLE ROW LEVEL SECURITY;
+ALTER TABLE card_analytics ENABLE ROW LEVEL SECURITY;
+ALTER TABLE leads ENABLE ROW LEVEL SECURITY;
+ALTER TABLE ai_conversations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE integrations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE card_templates ENABLE ROW LEVEL SECURITY;
+
+-- Policies para Companies (usuário só vê sua empresa)
+CREATE POLICY "Users can view own company"
+  ON companies FOR SELECT
+  USING (id IN (
+    SELECT company_id FROM profiles WHERE id = auth.uid()
+  ));
+
+CREATE POLICY "Company owners can update company"
+  ON companies FOR UPDATE
+  USING (id IN (
+    SELECT company_id FROM profiles 
+    WHERE id = auth.uid() AND role IN ('owner', 'admin')
+  ));
+
+-- Policies para Workspaces
+CREATE POLICY "Users can view company workspaces"
+  ON workspaces FOR SELECT
+  USING (company_id IN (
+    SELECT company_id FROM profiles WHERE id = auth.uid()
+  ));
+
+CREATE POLICY "Admins can manage workspaces"
+  ON workspaces FOR ALL
+  USING (company_id IN (
+    SELECT company_id FROM profiles 
+    WHERE id = auth.uid() AND role IN ('owner', 'admin')
+  ));
+
+-- Policies para Digital Cards
+CREATE POLICY "Users can view company cards"
+  ON digital_cards FOR SELECT
+  USING (company_id IN (
+    SELECT company_id FROM profiles WHERE id = auth.uid()
+  ));
+
+CREATE POLICY "Users can manage own cards"
+  ON digital_cards FOR ALL
+  USING (user_id = auth.uid());
+
+CREATE POLICY "Public can view active cards"
+  ON digital_cards FOR SELECT
+  USING (is_active = true);
+
+-- Policies para Leads
+CREATE POLICY "Users can view company leads"
+  ON leads FOR SELECT
+  USING (company_id IN (
+    SELECT company_id FROM profiles WHERE id = auth.uid()
+  ));
+
+CREATE POLICY "Cards can capture leads"
+  ON leads FOR INSERT
+  WITH CHECK (true); -- Public can submit leads
+
+-- Policies para Analytics (public read para tracking)
+CREATE POLICY "Public can insert analytics"
+  ON card_analytics FOR INSERT
+  WITH CHECK (true);
+
+CREATE POLICY "Users can view company analytics"
+  ON card_analytics FOR SELECT
+  USING (card_id IN (
+    SELECT id FROM digital_cards 
+    WHERE company_id IN (
+      SELECT company_id FROM profiles WHERE id = auth.uid()
+    )
+  ));
+
+-- Policies para Templates
+CREATE POLICY "Public can view public templates"
+  ON card_templates FOR SELECT
+  USING (is_public = true OR company_id IN (
+    SELECT company_id FROM profiles WHERE id = auth.uid()
+  ));
+
+CREATE POLICY "Company can manage own templates"
+  ON card_templates FOR ALL
+  USING (company_id IN (
+    SELECT company_id FROM profiles 
+    WHERE id = auth.uid() AND role IN ('owner', 'admin')
+  ));
+```
+
+### **Database Functions & Triggers:**
+
+```sql
+-- Function para atualizar updated_at automaticamente
+CREATE OR REPLACE FUNCTION update_updated_at_column()
+RETURNS TRIGGER AS $
+BEGIN
+  NEW.updated_at = NOW();
+  RETURN NEW;
+END;
+$ language 'plpgsql';
+
+-- Triggers para updated_at
+CREATE TRIGGER update_companies_updated_at BEFORE UPDATE ON companies
+  FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+CREATE TRIGGER update_workspaces_updated_at BEFORE UPDATE ON workspaces
+  FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+CREATE TRIGGER update_profiles_updated_at BEFORE UPDATE ON profiles
+  FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+CREATE TRIGGER update_digital_cards_updated_at BEFORE UPDATE ON digital_cards
+  FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+CREATE TRIGGER update_leads_updated_at BEFORE UPDATE ON leads
+  FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+CREATE TRIGGER update_integrations_updated_at BEFORE UPDATE ON integrations
+  FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+-- Function para incrementar view_count
+CREATE OR REPLACE FUNCTION increment_card_views(card_uuid UUID)
+RETURNS void AS $
+BEGIN
+  UPDATE digital_cards 
+  SET view_count = view_count + 1 
+  WHERE id = card_uuid;
+END;
+$ LANGUAGE plpgsql SECURITY DEFINER;
+```
+
+### **Supabase Storage Buckets:**
+
+```sql
+-- Bucket para logos de empresas
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('company-logos', 'company-logos', true);
+
+-- Bucket para avatares de usuários
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('user-avatars', 'user-avatars', true);
+
+-- Bucket para assets de cartões
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('card-assets', 'card-assets', true);
+
+-- Policies para storage
+CREATE POLICY "Public can view company logos"
+  ON storage.objects FOR SELECT
+  USING (bucket_id = 'company-logos');
+
+CREATE POLICY "Authenticated users can upload logos"
+  ON storage.objects FOR INSERT
+  WITH CHECK (bucket_id = 'company-logos' AND auth.role() = 'authenticated');
+
+CREATE POLICY "Users can update own company logo"
+  ON storage.objects FOR UPDATE
+  USING (
+    bucket_id = 'company-logos' 
+    AND auth.uid() IN (
+      SELECT p.id FROM profiles p
+      JOIN companies c ON c.id = p.company_id
+      WHERE p.role IN ('owner', 'admin')
+    )
+  );
+```
+
+---
+
+## ⚙️ CONFIGURAÇÕES INICIAIS
+
+### **Environment Variables (.env.local):**
+```bash
+# Database (Prisma + Supabase)
+DATABASE_URL="postgresql://postgres:[PASSWORD]@db.[PROJECT].supabase.co:5432/postgres?pgbouncer=true&connection_limit=1"
+DIRECT_URL="postgresql://postgres:[PASSWORD]@db.[PROJECT].supabase.co:5432/postgres"
+
+# Supabase (Auth & Storage)
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+
+### **2. DASHBOARD HOME (INSIGHTS)**
+```typescript
+// Componentes necessários:
+- Quick Stats Cards (Views, Leads, Conversion, Active Cards)
+- Performance Chart (Recharts - weekly/monthly)
+- Activity Feed (real-time via Supabase subscriptions)
+- Quick Actions (Criar Linkko, Ver Analytics, Ativar Dispositivo)
+- Upcoming Tasks/Reminders
+- Team Performance Summary (para empresas)
+```
+
+### **3. MEU LINKKO**
+```typescript
+// Páginas e funcionalidades:
+
+CARTÕES DIGITAIS:
+- Grid de cartões com preview
+- Criar novo cartão (wizard)
+- Editor visual de perfil
+- Gerenciar múltiplos cartões
+- Status toggle (ativo/pausado)
+- Clone e templates
+
+DISPOSITIVOS NFC:
+- Lista de dispositivos ativos
+- Ativar novo dispositivo (NFC ID input)
+- Reprogramar dispositivo
+- Status e histórico
+
+MINHA REDE (Leads/Contacts):
+- Novos leads (highlight)
+- Leads qualificados (IA scoring)
+- Todos os contatos
+- Conversas com assistente IA
+- Export para CRM
+- Filtros e busca avançada
+
+ADDONS:
+- Domínio próprio (custom domain setup)
+- Formulários avançados (form builder)
+- Vídeo integração (upload/embed)
+- WhatsApp Conecte Pro
+- Google/Apple Wallet
+```
+
+### **4. MARKETING**
+```typescript
+// Funcionalidades:
+
+INTEGRAÇÕES:
+- CRM: HubSpot, Pipedrive, Salesforce, RD Station
+- Email Marketing: Mailchimp, Active Campaign
+- Calendário: Google Calendar, Calendly
+- Webhooks customizados
+- Status de sincronização
+- Logs de atividade
+
+AUTOMAÇÕES:
+- Flow builder visual
+- Triggers: Novo lead, Form fill, Tag added
+- Actions: Send email, Add to CRM, Notify team
+- Templates de automação por setor
+- A/B testing de flows
+- Performance metrics
+
+QR CODES & LINKS:
+- Gerador de QR codes customizados
+- QR com brand colors
+- Links curtos (linkko.me/xxx)
+- UTM tracking automático
+- Analytics por QR/link
+```
+
+### **5. MEU NEGÓCIO (WORKSPACES)**
+```typescript
+// Hierarquia multi-tenant:
+
+ASSISTENTE VIRTUAL:
+- Configuração de personalidade
+- Multi-idioma (PT/EN/ES)
+- BYOK (Bring Your Own API Key)
+- Providers: OpenAI, Anthropic, Google
+- Templates de conversa por setor
+- Dashboard de performance
+- Histórico de conversas
+- Treinamento customizado
+
+EMPRESA/WORKSPACES:
+- Gestão de matriz e filiais
+- Estrutura hierárquica visual
+- Brand guidelines globais
+- Configurações por workspace
+- Analytics consolidado e por workspace
+
+EQUIPES:
+- Criar equipes por função
+- Atribuir usuários
+- Permissões granulares
+- Performance por equipe
+
+USUÁRIOS:
+- Convidar novos usuários
+- Roles: owner, admin, manager, user
+- Bulk invite via CSV
+- Onboarding/offboarding
+```
+
+### **6. ANALYTICS**
+```typescript
+// Métricas avançadas:
+- Dashboard executivo
+- Performance por cartão
+- Heat map de interações
+- Funil de conversão (view → lead → cliente)
+- Comparação de período
+- Benchmark vs equipe
+- Export de relatórios (PDF/CSV)
+- Relatórios agendados (email)
+```
+
+### **7. EDITOR DE PERFIL**
+```typescript
+// Visual editor drag-and-drop:
+- Template library com preview
+- Componentes drag & drop:
+  * Header (foto, nome, cargo)
+  * Contact buttons (WhatsApp, email, phone)
+  * Social media links
+  * About section
+  * Portfolio/gallery
+  * Contact form com IA
+  * Custom sections
+- Live preview em tempo real
+- Multi-device preview (mobile/desktop)
+- Undo/redo
+- Auto-save
+- Publish/draft system
+```
+
+### **8. CONFIGURAÇÕES**
+```typescript
+// Seções de configuração:
+- Perfil pessoal (dados, foto, idioma)
+- Billing & planos (Stripe integration)
+- Empresa/workspace settings
+- Templates & design system
+- Gestão de usuários & permissões
+- API keys & webhooks
+- Integrações corporativas
+- Audit log
+- Segurança (2FA, sessions)
+```
+
+---
+
+## 🔌 API ENDPOINTS (Next.js API Routes)
+
+### **Structure:**
+```typescript
+// src/app/api/
+
+// Authentication (Supabase)
+POST /api/auth/login
+POST /api/auth/register
+POST /api/auth/logout
+GET  /api/auth/profile
+
+// Profiles & Cards (Prisma)
+GET    /api/profiles/{userId}
+PUT    /api/profiles/{userId}
+GET    /api/cards
+POST   /api/cards
+GET    /api/cards/{cardId}
+PUT    /api/cards/{cardId}
+DELETE /api/cards/{cardId}
+POST   /api/cards/{cardId}/analytics
+
+// Workspaces (Multi-tenant - Prisma)
+GET    /api/workspaces
+POST   /api/workspaces
+GET    /api/workspaces/{id}
+PUT    /api/workspaces/{id}
+GET    /api/workspaces/{id}/users
+POST   /api/workspaces/{id}/invite
+
+// Leads & CRM (Prisma)
+POST   /api/leads/capture
+GET    /api/leads
+GET    /api/leads/{leadId}
+PUT    /api/leads/{leadId}/qualification
+POST   /api/leads/{leadId}/export
+
+// AI Assistant
+POST   /api/ai/chat
+GET    /api/ai/conversations/{leadId}
+POST   /api/ai/qualify
+
+// Analytics (Prisma)
+GET    /api/analytics/dashboard
+GET    /api/analytics/cards/{cardId}
+GET    /api/analytics/company/{companyId}
+
+// Integrations (Prisma)
+GET    /api/integrations
+POST   /api/integrations/{type}/connect
+POST   /api/integrations/{id}/sync
+DELETE /api/integrations/{id}
+
+// Webhooks (for external integrations)
+POST   /api/webhooks/crm
+POST   /api/webhooks/stripe
+```
+
+### **API Route Example with Prisma:**
+```typescript
+// src/app/api/cards/route.ts
+import { NextRequest, NextResponse } from 'next/server'
+import { createClient } from '@/lib/supabase/server'
+import prisma from '@/lib/prisma/client'
+
+export async function GET(request: NextRequest) {
+  try {
+    // Auth via Supabase
+    const supabase = createClient()
+    const { data: { user }, error: authError } = await supabase.auth.getUser()
+    
+    if (authError || !user) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    // Get user profile with Prisma
+    const profile = await prisma.profile.findUnique({
+      where: { id: user.id }
+    })
+
+    if (!profile) {
+      return NextResponse.json({ error: 'Profile not found' }, { status: 404 })
+    }
+
+    // Multi-tenant filter: only cards from user's company
+    const cards = await prisma.digitalCard.findMany({
+      where: {
+        companyId: profile.companyId
+      },
+      include: {
+        user: {
+          select: { fullName: true, email: true }
+        },
+        workspace: {
+          select: { name: true }
+        }
+      },
+      orderBy: {
+        createdAt: 'desc'
+      }
+    })
+
+    return NextResponse.json(cards)
+  } catch (error) {
+    console.error('Error fetching cards:', error)
+    return NextResponse.json(
+      { error: 'Internal server error' },
+      { status: 500 }
+    )
+  }
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const supabase = createClient()
+    const { data: { user }, error: authError } = await supabase.auth.getUser()
+    
+    if (authError || !user) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    const profile = await prisma.profile.findUnique({
+      where: { id: user.id }
+    })
+
+    if (!profile) {
+      return NextResponse.json({ error: 'Profile not found' }, { status: 404 })
+    }
+
+    const body = await request.json()
+    
+    // Validate required fields
+    if (!body.templateId || !body.profileData) {
+      return NextResponse.json(
+        { error: 'Missing required fields' },
+        { status: 400 }
+      )
+    }
+
+    // Create card with Prisma
+    const card = await prisma.digitalCard.create({
+      data: {
+        userId: user.id,
+        companyId: profile.companyId,
+        workspaceId: profile.workspaceId,
+        templateId: body.templateId,
+        profileData: body.profileData,
+        designConfig: body.designConfig || {},
+        customUrl: body.customUrl,
+        language: body.language || profile.language
+      },
+      include: {
+        user: {
+          select: { fullName: true, email: true }
+        }
+      }
+    })
+
+    return NextResponse.json(card, { status: 201 })
+  } catch (error) {
+    console.error('Error creating card:', error)
+    return NextResponse.json(
+      { error: 'Internal server error' },
+      { status: 500 }
+    )
+  }
+}
+```
+
+---
+
+## ⚙️ CONFIGURAÇÕES INICIAIS
+
+### **Environment Variables (.env.local):**
+```bash
+# Supabase
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+
+# App
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_API_URL=http://localhost:3000/api
+
+# Features
+NEXT_PUBLIC_ENABLE_AI_ASSISTANT=true
+NEXT_PUBLIC_ENABLE_WORKSPACES=true
+NEXT_PUBLIC_ENABLE_INTEGRATIONS=true
+
+# External APIs (optional - BYOK)
+OPENAI_API_KEY=
+ANTHROPIC_API_KEY=
+GOOGLE_AI_API_KEY=
+
+# Stripe (Billing)
+STRIPE_PUBLIC_KEY=
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
+```
+
+### **Next.js Config:**
+```javascript
+// next.config.js
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  reactStrictMode: true,
+  images: {
+    domains: ['your-supabase-project.supabase.co'],
+    formats: ['image/avif', 'image/webp']
+  },
+  i18n: {
+    locales: ['pt', 'en', 'es'],
+    defaultLocale: 'pt',
+    localeDetection: true
+  }
+}
+
+module.exports = nextConfig
+```
+
+### **Tailwind Config:**
+```typescript
+// tailwind.config.ts
+import type { Config } from 'tailwindcss'
+
+const config: Config = {
+  content: [
+    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+  ],
+  theme: {
+    extend: {
+      colors: {
+        // Brand colors
+        primary: {
+          50: '#f0f9ff',
+          100: '#e0f2fe',
+          500: '#0ea5e9',
+          600: '#0284c7',
+          700: '#0369a1',
+        },
+        secondary: {
+          500: '#8b5cf6',
+          600: '#7c3aed',
+        }
+      },
+      fontFamily: {
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+      }
+    },
+  },
+  plugins: [
+    require('@tailwindcss/forms'),
+    require('@tailwindcss/typography'),
+  ],
+}
+
+export default config
+```
+
+---
+
+## 🚀 INSTRUÇÕES DE IMPLEMENTAÇÃO
+
+### **PRIORIDADE 1 (API-FIRST):**
+1. Setup projeto Next.js 14 com todas as dependências
+2. Configurar Prisma schema completo
+3. Inicializar Prisma Client e migrations
+4. Configurar Supabase (Auth + Storage + RLS policies)
+5. Implementar todos os API endpoints usando Prisma
+6. Setup autenticação multi-tenant (Supabase Auth)
+7. Middleware para proteção de rotas
+
+### **PRIORIDADE 2 (UI CORE):**
+1. Criar componentes base (ui/)
+2. Implementar layout principal (sidebar, header)
+3. Sistema de navegação multi-idioma
+4. Dashboard Home com stats em tempo real
+5. Sistema de autenticação (login/register)
+
+### **PRIORIDADE 3 (FEATURES):**
+1. Editor de perfil (visual + templates)
+2. Gestão de workspaces
+3. Sistema de leads (captura + qualificação)
+4. Analytics dashboard
+5. Configurações completas
+
+### **PRIORIDADE 4 (INTEGRAÇÕES):**
+1. Assistente IA (BYOK)
+2. Integrações CRM
+3. Google/Apple Wallet
+4. Webhooks
+5. Automações
+
+---
+
+## 🎨 DESIGN SYSTEM
+
+### **Referências UX:**
+- **Zaia.so**: Dashboard metrics, clean interface
+- **Linear**: Minimalist, professional, fast
+- **HubSpot**: Enterprise feel, comprehensive
+- **Notion**: Flexible, intuitive navigation
+
+### **Princípios:**
+- Mobile-first responsive
+- Clean, modern, professional
+- Consistent spacing (4px grid)
+- Accessibility (WCAG 2.1 AA)
+- Dark/light mode support
+- Fast animations (< 300ms)
+- Loading states everywhere
+
+### **Color Palette:**
+```typescript
+// Primary actions
+primary: blue-600 (#0284c7)
+// Success states
+success: green-600 (#059669)
+// Warnings
+warning: amber-500 (#f59e0b)
+// Errors
+error: red-600 (#dc2626)
+// Neutral grays
+gray: slate (50-950)
+```
+
+---
+
+## 🔧 PRISMA COMMANDS & WORKFLOW
+
+### **Setup Inicial:**
+```bash
+# Instalar dependências
+npm install prisma @prisma/client
+
+# Inicializar Prisma (já incluído no schema acima)
+npx prisma init
+
+# Gerar Prisma Client
+npx prisma generate
+
+# Criar primeira migration
+npx prisma migrate dev --name init
+
+# Seed database (opcional)
+npx prisma db seed
+```
+
+### **Development Workflow:**
+```bash
+# Após modificar schema.prisma
+npx prisma format           # Formatar schema
+npx prisma generate         # Regenerar types
+npx prisma migrate dev      # Criar nova migration
+
+# Push direto sem migration (development)
+npx prisma db push
+
+# Ver database no Prisma Studio
+npx prisma studio
+```
+
+### **Production:**
+```bash
+# Aplicar migrations em produção
+npx prisma migrate deploy
+
+# Verificar status das migrations
+npx prisma migrate status
+```
+
+### **Package.json Scripts:**
+```json
+{
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio",
+    "prisma:seed": "ts-node --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts"
+  }
+}
+```
+
+### **Seed Data Example:**
+```typescript
+// prisma/seed.ts
+import { PrismaClient } from '@prisma/client'
+
+const prisma = new PrismaClient()
+
+async function main() {
+  // Criar templates públicos
+  await prisma.cardTemplate.createMany({
+    data: [
+      {
+        name: 'Executivo C-Level',
+        description: 'Template para diretores e executivos',
+        category: 'executive',
+        structure: {
+          sections: ['header', 'contact', 'about', 'social'],
+          theme: 'professional'
+        },
+        isPublic: true
+      },
+      {
+        name: 'Vendedor B2B',
+        description: 'Template focado em captura de leads',
+        category: 'sales',
+        structure: {
+          sections: ['header', 'contact', 'cta', 'testimonials'],
+          theme: 'sales'
+        },
+        isPublic: true
+      }
+    ]
+  })
+
+  console.log('Seed completed!')
+}
+
+main()
+  .catch((e) => {
+    console.error(e)
+    process.exit(1)
+  })
+  .finally(async () => {
+    await prisma.$disconnect()
+  })
+```
+
+---
+
+## 📝 NOTAS IMPORTANTES
+
+### **Prisma + Supabase Architecture:**
+- **Prisma**: ORM para queries type-safe e migrations
+- **Supabase**: Auth, Storage, RLS (Row Level Security), Real-time
+- **Strategy**: Prisma para CRUD, Supabase para Auth/Storage/RLS
+- **Migrations**: Gerenciadas pelo Prisma
+- **Security**: RLS policies no Supabase complementam Prisma
+
+### **Multi-tenant Security:**
+- Sempre filtrar por `companyId` nas queries Prisma
+- RLS policies do Supabase como camada adicional de segurança
+- Middleware para validar acesso a workspaces
+- Audit log para ações críticas
+- Nunca confiar apenas em validações frontend
+
+### **Performance:**
+- React Query para cache inteligente
+- Supabase real-time apenas onde necessário
+- Image optimization via Next.js
+- Code splitting por rota
+- Lazy loading de componentes pesados
+
+### **Internationalization:**
+- Usar next-intl para traduções
+- Fallback para português se tradução ausente
+- Formatar datas/números por locale
+- Direcional (LTR) apenas (PT/EN/ES)
+
+### **Testing:**
+- Unit tests para utils e hooks críticos
+- Integration tests para API endpoints
+- E2E tests para flows principais
+- Testar multi-tenancy rigorosamente
+
+---
+
+## 🎯 DELIVERABLES ESPERADOS
+
+Ao final, o projeto deve ter:
+
+✅ Projeto Next.js 14 configurado e funcional
+✅ Prisma ORM configurado com schema completo
+✅ Supabase conectado (Auth + Storage + RLS)
+✅ Prisma Client gerado com types TypeScript
+✅ Migrations iniciais criadas e aplicadas
+✅ Sistema de autenticação multi-tenant (Supabase Auth)
+✅ Layout dashboard responsivo
+✅ Navegação multi-idioma (PT/EN/ES)
+✅ API endpoints documentados usando Prisma
+✅ Componentes UI base implementados
+✅ Sistema de types TypeScript completo
+✅ RLS policies configuradas no Supabase
+✅ Estrutura pronta para desenvolvimento de features
+✅ Seed data com templates básicos
+
+---
+
+## 🚨 REGRAS CRÍTICAS
+
+1. **NUNCA** usar versões beta ou unstable de pacotes
+2. **SEMPRE** usar Prisma para queries (type-safety)
+3. **SEMPRE** implementar RLS no Supabase (segurança adicional)
+4. **SEMPRE** validar `companyId` nas queries Prisma
+5. **NUNCA** expor `service_role_key` no cliente
+6. **SEMPRE** usar TypeScript estrito
+7. **SEMPRE** implementar error handling
+8. **SEMPRE** adicionar loading states
+9. **SEMPRE** documentar funções complexas
+10. **SEMPRE** rodar `prisma generate` após modificar schema
+11. **SEMPRE** criar migrations com `prisma migrate dev`
+12. **NUNCA** modificar banco direto em produção (usar migrations)
+
+---
+
+## 💬 COMO USAR ESTE PROMPT
+
+**Copie este prompt completo e cole no Cursor AI / Windsurf / outro IDE com IA.**
+
+O assistente deve:
+1. Criar a estrutura de pastas completa
+2. Instalar todas as dependências nas versões especificadas
+3. Configurar arquivos de config (next.config, tailwind.config, etc)
+4. Gerar schema SQL para Supabase
+5. Implementar componentes base
+6. Criar API routes com validação
+7. Setup autenticação e RLS
+8. Documentar código gerado
+
+**Resultado:** Base sólida e profissional pronta para desenvolvimento das features específicas.
+
+---
+
+## ⚡ VANTAGENS DO PRISMA NO PROJETO
+
+### **Type-Safety Completo:**
+```typescript
+// Auto-complete e type checking
+const card = await prisma.digitalCard.findUnique({
+  where: { id: cardId },
+  include: {
+    user: true,      // TypeScript sabe os campos
+    company: true,   // Auto-complete funciona
+    leads: true      // Tipos são inferidos
+  }
+})
+
+// TypeScript erro se campo não existir
+card.invalidField // ❌ Error: Property 'invalidField' does not exist
+```
+
+### **Queries Complexas Simplificadas:**
+```typescript
+// Query com múltiplos filtros e agregações
+const analytics = await prisma.cardAnalytic.groupBy({
+  by: ['eventType'],
+  where: {
+    cardId: cardId,
+    timestamp: {
+      gte: startDate,
+      lte: endDate
+    }
+  },
+  _count: true
+})
+```
+
+### **Relations Automáticas:**
+```typescript
+// Carregar relações facilmente
+const company = await prisma.company.findUnique({
+  where: { id: companyId },
+  include: {
+    workspaces: {
+      include: {
+        profiles: {
+          include: {
+            digitalCards: true
+          }
+        }
+      }
+    }
+  }
+})
+```
+
+### **Migrations Gerenciadas:**
+- Schema em um único arquivo
+- Migrations versionadas automaticamente
+- Rollback fácil se necessário
+- Deploy seguro em produção
+
+### **Performance:**
+- Connection pooling automático
+- Query optimization
+- Prepared statements
+- Caching inteligente
